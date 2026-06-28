@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "_note": "Generated from verified research (tool/catalog_research_raw.json) via tool/build_catalog.py. Protein variants bake the bone-in edible fraction into per-100g. Onion base = حشو; دقوس = tomato sauce.",
   "categories": [
     {
@@ -25487,97 +25487,6 @@
             }
           ],
           "unit_name_ar": "حبة"
-        },
-        {
-          "id": "pastries_shish_barak",
-          "name_ar": "شيش برك",
-          "name_en": "Shish Barak (Meat Dumplings in Yogurt)",
-          "default_portion_g": 250,
-          "components": [
-            {
-              "name_ar": "لبن مطبوخ",
-              "name_en": "Cooked yogurt sauce",
-              "role": "dairy",
-              "grams": 110,
-              "per100g": {
-                "calories": 70,
-                "protein_g": 4,
-                "carbs_g": 6,
-                "fat_g": 3.3,
-                "fiber_g": 0,
-                "sugar_g": 5,
-                "saturated_fat_g": 2,
-                "cholesterol_mg": 12,
-                "sodium_mg": 60,
-                "potassium_mg": 180,
-                "magnesium_mg": 14,
-                "calcium_mg": 130,
-                "iron_mg": 0.1,
-                "zinc_mg": 0.6,
-                "vitamin_a_mcg": 30,
-                "vitamin_b12_mcg": 0.4,
-                "riboflavin_mg": 0.18,
-                "phosphorus_mg": 100,
-                "selenium_mcg": 3
-              }
-            },
-            {
-              "name_ar": "عجينة الزلابي/الدمبلنغ",
-              "name_en": "Dumpling dough",
-              "role": "carb",
-              "grams": 90,
-              "per100g": {
-                "calories": 280,
-                "protein_g": 9,
-                "carbs_g": 53,
-                "fat_g": 3.5,
-                "fiber_g": 2,
-                "sugar_g": 1,
-                "saturated_fat_g": 0.6,
-                "cholesterol_mg": 10,
-                "sodium_mg": 320,
-                "potassium_mg": 100,
-                "magnesium_mg": 24,
-                "calcium_mg": 26,
-                "iron_mg": 2.7,
-                "zinc_mg": 0.8,
-                "thiamin_mg": 0.36,
-                "riboflavin_mg": 0.22,
-                "niacin_mg": 3.4,
-                "folate_mcg": 85,
-                "phosphorus_mg": 92,
-                "selenium_mcg": 29
-              }
-            },
-            {
-              "name_ar": "حشوة لحم وصنوبر",
-              "name_en": "Beef & pine-nut filling",
-              "role": "protein",
-              "grams": 50,
-              "per100g": {
-                "calories": 230,
-                "protein_g": 15,
-                "carbs_g": 4,
-                "fat_g": 17,
-                "fiber_g": 0.8,
-                "sugar_g": 1.5,
-                "saturated_fat_g": 6,
-                "cholesterol_mg": 50,
-                "sodium_mg": 340,
-                "potassium_mg": 280,
-                "magnesium_mg": 24,
-                "calcium_mg": 18,
-                "iron_mg": 2,
-                "zinc_mg": 3.5,
-                "vitamin_b12_mcg": 1.8,
-                "niacin_mg": 4,
-                "vitamin_b6_mg": 0.27,
-                "phosphorus_mg": 140,
-                "selenium_mcg": 12
-              }
-            }
-          ],
-          "unit_name_ar": "صحن"
         }
       ]
     },
