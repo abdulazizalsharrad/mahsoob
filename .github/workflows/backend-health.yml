@@ -1,0 +1,53 @@
+name: Mahsoob backend health
+
+on:
+  schedule:
+    # Daily external database activity keeps the Supabase Free project awake.
+    - cron: '13 02 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mahsoob-backend-health
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Keep database active
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          status="$(curl --silent --show-error \
+            --retry 2 --retry-all-errors --max-time 20 \
+            --output "$response_file" --write-out '%{http_code}' \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "$SUPABASE_URL/rest/v1/mahsoob_keepalive?select=id,label&limit=1")"
+          if [[ "$status" != "200" ]] || ! grep -q '"id":1' "$response_file"; then
+            echo "Database health check failed with HTTP $status"
+            exit 1
+          fi
+
+      - name: Verify AI subscription gate
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        run: |
+          set -euo pipefail
+          response_file="$(mktemp)"
+          status="$(curl --silent --show-error \
+            --retry 2 --retry-all-errors --max-time 30 \
+            --output "$response_file" --write-out '%{http_code}' \
+            --header 'content-type: application/json' \
+            --data '{"mode":"text","prompt":"health","system":"","purchaseToken":"__mahsoob_healthcheck__","platform":"ios"}' \
+            "$SUPABASE_URL/functions/v1/analyze")"
+          if [[ "$status" != "402" ]] || ! grep -q 'subscription_required' "$response_file"; then
+            echo "AI gate health check failed with HTTP $status"
+            exit 1
+          fi
